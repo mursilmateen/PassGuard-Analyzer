@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Strength Tester</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #a8edea, #fed6e3); /* relaxing gradient */
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 380px;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    input[type="password"], input[type="text"] {
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .show-pass {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .strength-bar {
+      height: 14px;
+      width: 100%;
+      background: #eee;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0;
+      transition: width 0.4s;
+    }
+    .strength-text {
+      margin-top: 8px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    ul {
+      text-align: left;
+      margin: 20px 0 0;
+      padding-left: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+    ul li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: red;
+    }
+    ul li::before {
+      content: "❌";
+      color: red;
+    }
+    ul li.valid {
+      color: green;
+    }
+    ul li.valid::before {
+      content: "✔";
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Password Strength Tester</h2>
+    <input type="password" id="password" placeholder="Enter password">
+    <div class="show-pass">
+      <input type="checkbox" id="togglePass"> <label for="togglePass">Show Password</label>
+    </div>
+    <div class="strength-bar">
+      <div id="strengthFill" class="strength-fill"></div>
+    </div>
+    <div id="strengthText" class="strength-text"></div>
+
+    <!-- Requirements list -->
+    <ul id="requirements">
+      <li id="length">At least 8 characters</li>
+      <li id="lower">At least 1 lowercase letter</li>
+      <li id="upper">At least 1 uppercase letter</li>
+      <li id="number">At least 1 number</li>
+      <li id="special">At least 1 special character</li>
+    </ul>
+  </div>
+
+  <script>
+    const password = document.getElementById("password");
+    const strengthFill = document.getElementById("strengthFill");
+    const strengthText = document.getElementById("strengthText");
+
+    const lengthReq = document.getElementById("length");
+    const lowerReq = document.getElementById("lower");
+    const upperReq = document.getElementById("upper");
+    const numberReq = document.getElementById("number");
+    const specialReq = document.getElementById("special");
+
+    password.addEventListener("input", () => {
+      const val = password.value;
+      let strength = 0;
+
+      if (val.length >= 8) { lengthReq.classList.add("valid"); strength++; } 
+      else lengthReq.classList.remove("valid");
+
+      if (/[a-z]/.test(val)) { lowerReq.classList.add("valid"); strength++; } 
+      else lowerReq.classList.remove("valid");
+
+      if (/[A-Z]/.test(val)) { upperReq.classList.add("valid"); strength++; } 
+      else upperReq.classList.remove("valid");
+
+      if (/[0-9]/.test(val)) { numberReq.classList.add("valid"); strength++; } 
+      else numberReq.classList.remove("valid");
+
+      if (/[^A-Za-z0-9]/.test(val)) { specialReq.classList.add("valid"); strength++; } 
+      else specialReq.classList.remove("valid");
+
+      // Strength bar + text
+      const percent = (strength / 5) * 100;
+      strengthFill.style.width = percent + "%";
+      if (percent < 40) { strengthFill.style.background = "red"; strengthText.textContent = "Weak"; }
+      else if (percent < 80) { strengthFill.style.background = "orange"; strengthText.textContent = "Medium"; }
+      else { strengthFill.style.background = "green"; strengthText.textContent = "Strong"; }
+    });
+
+    document.getElementById("togglePass").addEventListener("change", function () {
+      password.type = this.checked ? "text" : "password";
+    });
+  </script>
+</body>
+</html>
