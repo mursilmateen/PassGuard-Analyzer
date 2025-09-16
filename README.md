@@ -1,6 +1,6 @@
-# 🔐 Password Strength Tester
+# 🔐 PassGuard Analyzer
 
-This project is a **Password Strength Tester** built with pure **HTML, CSS, and JavaScript**.  
+This project is a **Password Strength Tester** built with pure **HTML**.  
 It checks the strength of a password in real-time and shows both a progress bar and a checklist of requirements.
 
 ---
